@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelo Frayer - Pensamiento Visible</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            position: relative;
+        }
+        @media (max-width: 768px) {
+            .grid-container { grid-template-columns: 1fr; }
+        }
+        .center-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8rem;
+            height: 8rem;
+            background: white;
+            border: 8px solid white;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .active-card {
+            ring: 2px solid;
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+    <div class="max-w-5xl mx-auto p-4 md:p-8">
+        <!-- Header -->
+        <header class="mb-10 text-center">
+            <h1 class="text-4xl font-extrabold text-slate-900 mb-4">Modelo Frayer</h1>
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                Una estrategia de pensamiento visible diseñada para profundizar en la comprensión de conceptos complejos mediante el análisis de sus atributos y límites.
+            </p>
+        </header>
+
+        <!-- Intro Section -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-xl font-bold mb-3 flex items-center gap-2">
+                    <i class="fas fa-lightbulb text-yellow-500"></i> ¿Para qué sirve?
+                </h2>
+                <ul class="space-y-2 text-slate-600">
+                    <li>• <strong>Clarifica vocabulario:</strong> Evita confusiones entre términos similares.</li>
+                    <li>• <strong>Pensamiento Crítico:</strong> Analiza qué hace que un concepto sea lo que es.</li>
+                    <li>• <strong>Evaluación Diagnóstica:</strong> Revela ideas erróneas del estudiante.</li>
+                    <li>• <strong>Memoria:</strong> El procesamiento múltiple mejora la retención.</li>
+                </ul>
+            </div>
+            <div class="bg-slate-900 text-white p-6 rounded-2xl shadow-lg">
+                <h2 class="text-xl font-bold mb-3 flex items-center gap-2">
+                    <i class="fas fa-question-circle text-blue-400"></i> ¿Cómo utilizarlo?
+                </h2>
+                <p class="text-slate-300 leading-relaxed">
+                    Coloca el concepto principal en el círculo central. Luego, completa cada cuadrante siguiendo las instrucciones. Ideal para trabajo grupal o individual.
+                </p>
+            </div>
+        </section>
+
+        <!-- The Frayer Grid -->
+        <div class="relative bg-white p-4 md:p-12 rounded-3xl shadow-xl border border-slate-200 mb-8">
+            <div class="grid-container" id="frayerGrid">
+                
+                <!-- Definition -->
+                <div onclick="showDetail('def')" id="card-def" class="cursor-pointer p-6 md:p-10 rounded-2xl bg-slate-50 hover:bg-slate-100 border-2 border-transparent transition-all">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="p-2 bg-blue-500 text-white rounded-lg"><i class="fas fa-book-open"></i></span>
+                        <h3 class="font-bold text-xl text-slate-900">Definición</h3>
+                    </div>
+                    <p class="text-sm text-slate-500 italic">"En mis propias palabras..."</p>
+                </div>
+
+                <!-- Characteristics -->
+                <div onclick="showDetail('char')" id="card-char" class="cursor-pointer p-6 md:p-10 rounded-2xl bg-slate-50 hover:bg-slate-100 border-2 border-transparent transition-all">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="p-2 bg-green-500 text-white rounded-lg"><i class="fas fa-info-circle"></i></span>
+                        <h3 class="font-bold text-xl text-slate-900">Características</h3>
+                    </div>
+                    <p class="text-sm text-slate-500 italic">"Siempre tiene que..."</p>
+                </div>
+
+                <!-- Examples -->
+                <div onclick="showDetail('ex')" id="card-ex" class="cursor-pointer p-6 md:p-10 rounded-2xl bg-slate-50 hover:bg-slate-100 border-2 border-transparent transition-all">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="p-2 bg-purple-500 text-white rounded-lg"><i class="fas fa-check-circle"></i></span>
+                        <h3 class="font-bold text-xl text-slate-900">Ejemplos</h3>
+                    </div>
+                    <p class="text-sm text-slate-500 italic">"Como por ejemplo..."</p>
+                </div>
+
+                <!-- Non-Examples -->
+                <div onclick="showDetail('nonEx')" id="card-nonEx" class="cursor-pointer p-6 md:p-10 rounded-2xl bg-slate-50 hover:bg-slate-100 border-2 border-transparent transition-all">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="p-2 bg-red-500 text-white rounded-lg"><i class="fas fa-exclamation-triangle"></i></span>
+                        <h3 class="font-bold text-xl text-slate-900">No Ejemplos</h3>
+                    </div>
+                    <p class="text-sm text-slate-500 italic">"No confundir con..."</p>
+                </div>
+
+                <!-- Middle Circle -->
+                <div class="hidden md:flex center-circle ring-4 ring-slate-100">
+                    <div class="text-slate-700 font-black text-center px-2 uppercase tracking-tighter text-[10px] leading-tight">
+                        CONCEPTO<br>CENTRAL
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detail Panel -->
+        <div id="detailPanel" class="hidden animate-in fade-in slide-in-from-bottom-4 duration-300">
+            <!-- Contenido dinámico aquí -->
+        </div>
+
+        <div id="placeholderPanel" class="bg-indigo-50 border border-indigo-100 p-8 rounded-2xl text-center shadow-inner">
+            <p class="text-indigo-700 font-semibold text-lg flex items-center justify-center gap-2">
+                <i class="fas fa-mouse-pointer"></i> Haz clic en un cuadrante para ver la guía detallada
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-16 text-center text-slate-400 text-xs pb-10 border-t border-slate-200 pt-8">
+            <p class="mb-2 uppercase tracking-widest font-bold opacity-75">Metodología de Pensamiento Visible</p>
+            <div class="space-y-1 text-slate-500 font-medium text-sm mb-4">
+                <p>Developed by: <strong>Cristian Romero R.</strong></p>
+                <p>MYP Coordinator / Coordinador PAI.</p>
+                <p>Instituto Alemán de Puerto Montt. Chile.</p>
+            </div>
+            <p class="opacity-50">© <span id="year"></span> • Basado en el trabajo de Dorothy Frayer (University of Wisconsin)</p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const data = {
+            def: {
+                title: "Definición",
+                colorClass: "border-blue-500",
+                bgClass: "bg-blue-500",
+                icon: "fa-book-open",
+                content: "La definición del concepto utilizando tus propias palabras.",
+                how: "No se trata de copiar el diccionario. Debes redactar una explicación que demuestre comprensión real, usando un lenguaje claro y preciso.",
+                tips: ["¿Qué es?", "¿A qué categoría pertenece?", "Usa verbos de estado."]
+            },
+            char: {
+                title: "Características",
+                colorClass: "border-green-500",
+                bgClass: "bg-green-500",
+                icon: "fa-info-circle",
+                content: "Rasgos distintivos o atributos que siempre posee el concepto.",
+                how: "Describe qué hace que este concepto sea único. Pueden ser propiedades físicas, funciones o reglas lógicas que siempre se cumplen.",
+                tips: ["¿Cómo lo reconozco?", "Atributos esenciales", "Propiedades constantes"]
+            },
+            ex: {
+                title: "Ejemplos",
+                colorClass: "border-purple-500",
+                bgClass: "bg-purple-500",
+                icon: "fa-check-circle",
+                content: "Casos reales, aplicaciones o instancias del concepto.",
+                how: "Identifica situaciones, objetos o ideas que encajen perfectamente con la definición y características anteriores.",
+                tips: ["Casos típicos", "Aplicaciones prácticas", "Sinónimos directos"]
+            },
+            nonEx: {
+                title: "No Ejemplos",
+                colorClass: "border-red-500",
+                bgClass: "bg-red-500",
+                icon: "fa-exclamation-triangle",
+                content: "Casos que podrían confundirse pero que NO pertenecen al concepto.",
+                how: "Esta es la parte más crítica. Debes listar conceptos similares que carecen de una característica esencial del concepto principal.",
+                tips: ["Antónimos", "Conceptos relacionados pero distintos", "¿Qué NO es?"]
+            }
+        };
+
+        function showDetail(key) {
+            const detailPanel = document.getElementById('detailPanel');
+            const placeholder = document.getElementById('placeholderPanel');
+            const section = data[key];
+
+            // Reset active states
+            document.querySelectorAll('[id^="card-"]').forEach(el => {
+                el.classList.remove('border-blue-500', 'border-green-500', 'border-purple-500', 'border-red-500', 'bg-blue-50', 'bg-green-50', 'bg-purple-50', 'bg-red-50');
+            });
+
+            // Set active state on clicked card
+            const activeCard = document.getElementById(`card-${key}`);
+            const colorName = section.colorClass.split('-')[1];
+            activeCard.classList.add(section.colorClass, `bg-${colorName}-50`);
+
+            placeholder.classList.add('hidden');
+            detailPanel.classList.remove('hidden');
+
+            detailPanel.innerHTML = `
+                <div class="p-8 rounded-2xl border-l-8 shadow-lg bg-white ${section.colorClass}">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="flex items-center gap-4">
+                            <div class="p-4 rounded-2xl text-white shadow-md ${section.bgClass}">
+                                <i class="fas ${section.icon} fa-lg"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-2xl font-bold text-slate-900">${section.title}</h2>
+                                <p class="text-slate-500 font-medium text-sm">Instrucciones de completación</p>
+                            </div>
+                        </div>
+                        <button onclick="hideDetail()" class="bg-slate-100 hover:bg-slate-200 p-2 rounded-full transition-colors text-slate-500">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-xs font-bold uppercase text-slate-400 mb-3 tracking-[0.2em]">Objetivo</h4>
+                            <p class="text-slate-700 text-lg leading-relaxed font-medium mb-6">${section.content}</p>
+                            <h4 class="text-xs font-bold uppercase text-slate-400 mb-3 tracking-[0.2em]">Guía paso a paso</h4>
+                            <p class="text-slate-600 bg-slate-50 p-4 rounded-lg border border-slate-100">${section.how}</p>
+                        </div>
+                        <div class="bg-indigo-50/50 p-6 rounded-2xl border border-indigo-100/50">
+                            <h4 class="text-xs font-bold uppercase text-indigo-400 mb-4 tracking-[0.2em]">Tips de Expertos</h4>
+                            <ul class="space-y-4">
+                                ${section.tips.map(tip => `
+                                    <li class="flex items-center gap-3 text-slate-800 bg-white p-3 rounded-xl shadow-sm">
+                                        <span class="w-2 h-2 rounded-full ${section.bgClass}"></span>
+                                        ${tip}
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function hideDetail() {
+            document.getElementById('detailPanel').classList.add('hidden');
+            document.getElementById('placeholderPanel').classList.remove('hidden');
+            document.querySelectorAll('[id^="card-"]').forEach(el => {
+                el.classList.remove('border-blue-500', 'border-green-500', 'border-purple-500', 'border-red-500', 'bg-blue-50', 'bg-green-50', 'bg-purple-50', 'bg-red-50');
+            });
+        }
+    </script>
+</body>
+</html>
